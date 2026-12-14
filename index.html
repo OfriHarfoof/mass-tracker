@@ -628,5 +628,17 @@ function start(){
 start();
 </script>
 
+<script>
+const BUILD = 'b42dec44ab';
+async function checkUpdate(){
+  try {
+    const r = await fetch('./?nocache=' + Date.now(), {cache: 'no-store'});
+    const m = (await r.text()).match(/const BUILD = '([0-9a-f]+)'/);
+    if (m && m[1] !== BUILD){ try { flush(); } catch (e) {} location.replace('./?v=' + m[1]); }
+  } catch (e) {}
+}
+checkUpdate();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkUpdate(); });
+</script>
 </body>
 </html>
